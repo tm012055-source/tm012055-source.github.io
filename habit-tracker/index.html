@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Printable Habit Tracker Maker (Monthly, Any Year)</title>
+<meta name="description" content="Make a free printable monthly habit tracker. Choose the month, list your habits and print a clean tracker for Letter or A4.">
+<link rel="canonical" href="https://tm012055-source.github.io/habit-tracker/">
+<meta property="og:title" content="Free Printable Habit Tracker Maker (Monthly, Any Year)"><meta property="og:description" content="Make a free printable monthly habit tracker. Choose the month, list your habits and print a clean tracker for Letter or A4.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tm012055-source.github.io/habit-tracker/">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header class="site"><a href="/">AOI Lab Free Printables</a>
+<nav><a href="/habit-tracker/">Habit Tracker</a><a href="/word-search-maker/">Word Search Maker</a><a href="/kana-practice-sheets/">Kana Practice</a><a href="/budget-planner/">Budget Planner</a></nav></header>
+<main>
+<h1>Free Printable Habit Tracker</h1>
+<p class="lead">Create a free printable monthly habit tracker. Choose the month, write up to 12 habits, and print. Works on Letter and A4.</p>
+<section class="panel">
+<div class="row"><div><label for="m">Month</label><select id="m"></select></div>
+<div><label for="y">Year</label><input id="y" type="number" value="2027" min="2000" max="2100"></div></div>
+<label for="h">Habits (one per line, up to 12)</label>
+<textarea id="h">Drink 8 glasses of water
+Walk 20 minutes
+Read 10 pages
+No phone in bed
+Stretch</textarea>
+<button onclick="make()">Create tracker</button><button class="secondary" onclick="window.print()">Print</button>
+<p class="note">Tip: start with 3 to 5 habits. Shade a square each day you do it.</p>
+</section>
+<div id="sheet"></div>
+<style>@media print{@page{size:landscape;margin:10mm}} .ht td{height:30px} .ht td.n{text-align:left;padding:0 6px;font-size:13px;width:180px} .ht th{font-size:11px;padding:2px 0} .ttl{font-size:22px;font-weight:700;margin:4px 0 8px}</style>
+<script>
+const M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const ms=document.getElementById('m');M.forEach((n,i)=>ms.add(new Option(n,i)));ms.value=new Date().getMonth();
+function make(){const m=+ms.value,y=+document.getElementById('y').value;const days=new Date(y,m+1,0).getDate();
+const hs=document.getElementById('h').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,12);while(hs.length<8)hs.push('');
+let t='<div class="ttl">'+M[m]+' '+y+' Habit Tracker</div><table class="grid ht"><tr><th>Habit</th>';
+for(let d=1;d<=days;d++){const w='SMTWTFS'[new Date(y,m,d).getDay()];t+='<th>'+w+'<br>'+d+'</th>';}
+t+='</tr>';hs.forEach(h=>{t+='<tr><td class="n">'+h.replace(/</g,'&lt;')+'</td>'+'<td></td>'.repeat(days)+'</tr>';});
+t+='</table><p class="note" style="margin-top:10px">Made free at tm012055-source.github.io</p>';document.getElementById('sheet').innerHTML=t;}
+make();
+</script>
+<section class="promo"><h3>Want the whole year planned? Ready-made printable planners</h3><ul><li><a href="https://tmwave8.gumroad.com/l/sjpui" rel="noopener">Printable 2027 Habit Tracker & Goal Planner (23 pages)</a></li><li><a href="https://tmwave8.gumroad.com/l/hgrre" rel="noopener">The No-Spend Month: 30-day challenge guide</a></li></ul><p class="note">Instant PDF downloads from our shop. <a href="https://tmwave8.gumroad.com" rel="noopener">See all products</a>.</p></section>
+</main>
+<footer>Free tools by AOI Lab. Everything runs in your browser; nothing you type is sent anywhere. <a href="/privacy/">Privacy</a> · <a href="https://tmwave8.gumroad.com" rel="noopener">Shop printables</a></footer>
+</body></html>

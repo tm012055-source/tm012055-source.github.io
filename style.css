@@ -1,0 +1,37 @@
+:root{--ink:#2f3640;--soft:#8a96a3;--accent:#4a7c8c;--tint:#e8f0f2;--bg:#fbfaf7}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--accent)}
+header.site{background:var(--accent);color:#fff;padding:14px 20px}
+header.site a{color:#fff;text-decoration:none;font-weight:700;font-size:1.15rem}
+header.site nav{margin-top:4px;font-size:.9rem}
+header.site nav a{font-weight:400;font-size:.9rem;margin-right:14px;opacity:.9}
+main{max-width:980px;margin:0 auto;padding:24px 20px 40px}
+h1{font-size:1.8rem;margin:.2em 0 .3em}
+.lead{color:#4b5563;margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}
+.card{background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:18px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--accent)}
+.card h2{font-size:1.1rem;margin:0 0 6px;color:var(--accent)}
+.card p{margin:0;font-size:.92rem;color:#4b5563}
+.panel{background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:18px;margin:18px 0}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select,textarea{font:inherit;padding:7px 9px;border:1px solid #c5ced6;border-radius:8px;width:100%;max-width:420px;background:#fff}
+textarea{min-height:110px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.row>div{flex:1 1 180px}
+button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;margin:12px 8px 0 0}
+button.secondary{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.promo{background:var(--tint);border-radius:12px;padding:16px 18px;margin:28px 0}
+.promo h3{margin:0 0 6px}
+.promo ul{margin:6px 0 0;padding-left:20px}
+.note{font-size:.85rem;color:var(--soft)}
+footer{border-top:1px solid #dde3e8;padding:18px 20px;font-size:.85rem;color:#6b7280;text-align:center}
+#sheet{margin-top:18px}
+table.grid{border-collapse:collapse;width:100%;background:#fff}
+table.grid td,table.grid th{border:1px solid #9aa5b1;text-align:center;padding:0}
+@media print{
+  header.site,footer,.panel,.promo,.noprint,h1,.lead{display:none!important}
+  body{background:#fff}
+  main{padding:0;max-width:none}
+}

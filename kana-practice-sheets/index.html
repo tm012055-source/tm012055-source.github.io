@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Hiragana & Katakana Practice Sheets (Printable)</title>
+<meta name="description" content="Free printable hiragana and katakana practice sheets with romaji and tracing boxes for Japanese learners.">
+<link rel="canonical" href="https://tm012055-source.github.io/kana-practice-sheets/">
+<meta property="og:title" content="Free Hiragana & Katakana Practice Sheets (Printable)"><meta property="og:description" content="Free printable hiragana and katakana practice sheets with romaji and tracing boxes for Japanese learners.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tm012055-source.github.io/kana-practice-sheets/">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header class="site"><a href="/">AOI Lab Free Printables</a>
+<nav><a href="/habit-tracker/">Habit Tracker</a><a href="/word-search-maker/">Word Search Maker</a><a href="/kana-practice-sheets/">Kana Practice</a><a href="/budget-planner/">Budget Planner</a></nav></header>
+<main>
+<h1>Hiragana & Katakana Practice Sheets</h1>
+<p class="lead">Free printable hiragana and katakana practice sheets for Japanese learners. Each row shows the character with romaji, three light characters to trace, and empty boxes to write on your own.</p>
+<section class="panel">
+<div class="row"><div><label for="k">Script</label><select id="k"><option value="h">Hiragana (ひらがな)</option><option value="k">Katakana (カタカナ)</option></select></div>
+<div><label for="g">Characters</label><select id="g"><option value="b">Basic 46</option><option value="d">Dakuten & handakuten (が, ぱ …)</option><option value="a">All</option></select></div></div>
+<button onclick="make()">Create sheets</button><button class="secondary" onclick="window.print()">Print</button>
+<p class="note">Tip: say each sound out loud while you write. Stroke order matters for neat handwriting; check a stroke-order chart for any character you are unsure of.</p>
+</section>
+<div id="sheet"></div>
+<style>.kp td{width:52px;height:52px;position:relative;font-size:38px;line-height:52px;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;background-image:linear-gradient(#d5dbe0,#d5dbe0),linear-gradient(#d5dbe0,#d5dbe0);background-size:100% 1px,1px 100%;background-position:center;background-repeat:no-repeat} .kp td.m{color:#2f3640} .kp td.t{color:#c9d1d8} .kp td.r{font-size:13px;font-family:inherit;width:44px;background:none;color:#4b5563} .ttl{font-size:20px;font-weight:700;margin:6px 0} .pg{page-break-after:always;margin-bottom:24px}</style>
+<script>
+const D={h:"あいうえお かきくけこ さしすせそ たちつてと なにぬねの はひふへほ まみむめも やゆよ らりるれろ わを ん".replace(/ /g,''),k:"アイウエオ カキクケコ サシスセソ タチツテト ナニヌネノ ハヒフヘホ マミムメモ ヤユヨ ラリルレロ ワヲ ン".replace(/ /g,''),r:"a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n".split(' '),dh:"がぎぐげご ざじずぜぞ だぢづでど ばびぶべぼ ぱぴぷぺぽ".replace(/ /g,''),dk:"ガギグゲゴ ザジズゼゾ ダヂヅデド バビブベボ パピプペポ".replace(/ /g,''),dr:"ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po".split(' ')};
+function make(){const k=document.getElementById('k').value,g=document.getElementById('g').value;let ch=[],ro=[];
+if(g!=='d'){ch=ch.concat([...D[k]]);ro=ro.concat(D.r);}if(g!=='b'){ch=ch.concat([...D['d'+k]]);ro=ro.concat(D.dr);}
+const name=k==='h'?'Hiragana':'Katakana';let t='',per=12;
+for(let p=0;p<ch.length;p+=per){t+='<div class="pg"><div class="ttl">'+name+' Practice '+(p/per+1)+'</div><table class="grid kp">';
+for(let i=p;i<Math.min(p+per,ch.length);i++){t+='<tr><td class="r">'+ro[i]+'</td><td class="m">'+ch[i]+'</td>'+('<td class="t">'+ch[i]+'</td>').repeat(3)+'<td></td>'.repeat(7)+'</tr>';}
+t+='</table><p class="note">Name: ____________ Date: ________ · Made free at tm012055-source.github.io</p></div>';}
+document.getElementById('sheet').innerHTML=t;}
+make();
+</script>
+<section class="promo"><h3>Going to Japan or learning Japanese?</h3><ul><li><a href="https://tmwave8.gumroad.com/l/gedptz" rel="noopener">Travel Japanese: 125 Essential Phrases (Anki Deck + Printable List)</a></li></ul><p class="note">Instant PDF downloads from our shop. <a href="https://tmwave8.gumroad.com" rel="noopener">See all products</a>.</p></section>
+</main>
+<footer>Free tools by AOI Lab. Everything runs in your browser; nothing you type is sent anywhere. <a href="/privacy/">Privacy</a> · <a href="https://tmwave8.gumroad.com" rel="noopener">Shop printables</a></footer>
+</body></html>

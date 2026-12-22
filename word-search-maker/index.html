@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Word Search Maker: Printable Puzzles with Answer Key</title>
+<meta name="description" content="Create your own printable word search puzzle with an answer key. Choose grid size and difficulty. Free, no signup.">
+<link rel="canonical" href="https://tm012055-source.github.io/word-search-maker/">
+<meta property="og:title" content="Free Word Search Maker: Printable Puzzles with Answer Key"><meta property="og:description" content="Create your own printable word search puzzle with an answer key. Choose grid size and difficulty. Free, no signup.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tm012055-source.github.io/word-search-maker/">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header class="site"><a href="/">AOI Lab Free Printables</a>
+<nav><a href="/habit-tracker/">Habit Tracker</a><a href="/word-search-maker/">Word Search Maker</a><a href="/kana-practice-sheets/">Kana Practice</a><a href="/budget-planner/">Budget Planner</a></nav></header>
+<main>
+<h1>Free Word Search Maker</h1>
+<p class="lead">Make your own printable word search puzzle in seconds. Type your words, choose a grid size and difficulty, then print the puzzle and its answer key.</p>
+<section class="panel">
+<label for="t">Puzzle title</label><input id="t" value="My Word Search">
+<label for="w">Words (one per line, letters only, up to 20)</label>
+<textarea id="w">APPLE
+BANANA
+CHERRY
+GRAPE
+LEMON
+MANGO
+ORANGE
+PEACH
+PLUM
+KIWI</textarea>
+<div class="row"><div><label for="s">Grid size</label><select id="s"><option>10</option><option>12</option><option selected>15</option><option>18</option><option>20</option></select></div>
+<div><label for="d">Difficulty</label><select id="d"><option value="0">Easy (across and down)</option><option value="1" selected>Medium (+ diagonals)</option><option value="2">Hard (+ backwards)</option></select></div></div>
+<button onclick="make()">Create puzzle</button><button class="secondary" onclick="ans=!ans;draw()">Show / hide answers</button><button class="secondary" onclick="window.print()">Print</button>
+<p id="msg" class="note"></p>
+</section>
+<div id="sheet"></div>
+<style>.ws td{width:34px;height:34px;font-weight:700;font-size:18px;border:0!important} .ws td.hit{background:#cfe3ea;border-radius:6px} .ttl{font-size:24px;font-weight:700;text-align:center;margin:6px 0 10px} .wl{columns:3;margin-top:14px;font-size:16px;font-weight:600} .ws{width:auto;margin:0 auto;border:2px solid #2f3640!important}</style>
+<script>
+let G=[],P=[],W=[],ans=false;
+function make(){const N=+document.getElementById('s').value,lv=+document.getElementById('d').value;
+W=document.getElementById('w').value.toUpperCase().split('\n').map(s=>s.replace(/[^A-Z]/g,'')).filter(s=>s.length>1).slice(0,20);
+const D=[[0,1],[1,0]];if(lv>=1)D.push([1,1],[-1,1]);if(lv>=2)D.push([0,-1],[-1,0],[-1,-1],[1,-1]);
+let skipped=[];for(let a=0;a<60;a++){G=Array.from({length:N},()=>Array(N).fill(''));P=[];skipped=[];
+for(const w of [...W].sort((x,y)=>y.length-x.length)){let ok=false;if(w.length>N){skipped.push(w);continue;}
+for(let k=0;k<400&&!ok;k++){const [dr,dc]=D[Math.floor(Math.random()*D.length)],r=Math.floor(Math.random()*N),c=Math.floor(Math.random()*N);
+const er=r+dr*(w.length-1),ec=c+dc*(w.length-1);if(er<0||er>=N||ec<0||ec>=N)continue;
+let fit=true;for(let i=0;i<w.length;i++){const ch=G[r+dr*i][c+dc*i];if(ch&&ch!==w[i]){fit=false;break;}}
+if(fit){for(let i=0;i<w.length;i++)G[r+dr*i][c+dc*i]=w[i];P.push([r,c,dr,dc,w.length]);ok=true;}}
+if(!ok)skipped.push(w);}if(!skipped.length)break;}
+const L=W.join('')||'ABCDEFGHIJKLMNOPQRSTUVWXYZ';for(const row of G)for(let i=0;i<N;i++)if(!row[i])row[i]=L[Math.floor(Math.random()*L.length)];
+document.getElementById('msg').textContent=skipped.length?('Could not fit: '+skipped.join(', ')+'. Try a bigger grid or fewer words.'):'';draw();}
+function draw(){const N=G.length,hit=new Set();if(ans)for(const [r,c,dr,dc,l] of P)for(let i=0;i<l;i++)hit.add((r+dr*i)+','+(c+dc*i));
+let t='<div class="ttl">'+document.getElementById('t').value.replace(/</g,'&lt;')+'</div><table class="grid ws">';
+for(let r=0;r<N;r++){t+='<tr>';for(let c=0;c<N;c++)t+='<td class="'+(hit.has(r+','+c)?'hit':'')+'">'+G[r][c]+'</td>';t+='</tr>';}
+t+='</table><div class="wl">'+[...W].sort().map(w=>'&#9744; '+w).join('<br>')+'</div><p class="note" style="text-align:center">Made free at tm012055-source.github.io</p>';
+document.getElementById('sheet').innerHTML=t;}
+make();
+</script>
+<section class="promo"><h3>No time to make your own? 30-puzzle printable books</h3><ul><li><a href="https://tmwave8.gumroad.com/l/dubpol" rel="noopener">Large Print Word Search: 30 Themed Puzzles with Answer Keys</a></li><li><a href="https://tmwave8.gumroad.com/l/dqnzf" rel="noopener">Food Lover's Word Search: 30 Large Print Puzzles</a></li><li><a href="https://tmwave8.gumroad.com/l/djnct" rel="noopener">Mandala Sampler: 6 FREE Printable Coloring Pages</a></li></ul><p class="note">Instant PDF downloads from our shop. <a href="https://tmwave8.gumroad.com" rel="noopener">See all products</a>.</p></section>
+</main>
+<footer>Free tools by AOI Lab. Everything runs in your browser; nothing you type is sent anywhere. <a href="/privacy/">Privacy</a> · <a href="https://tmwave8.gumroad.com" rel="noopener">Shop printables</a></footer>
+</body></html>

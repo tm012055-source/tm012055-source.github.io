@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Monthly Budget Planner (Printable, Any Currency)</title>
+<meta name="description" content="Free monthly budget planner that totals planned vs. actual spending and prints a one-page summary. Works with any currency.">
+<link rel="canonical" href="https://tm012055-source.github.io/budget-planner/">
+<meta property="og:title" content="Free Monthly Budget Planner (Printable, Any Currency)"><meta property="og:description" content="Free monthly budget planner that totals planned vs. actual spending and prints a one-page summary. Works with any currency.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tm012055-source.github.io/budget-planner/">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header class="site"><a href="/">AOI Lab Free Printables</a>
+<nav><a href="/habit-tracker/">Habit Tracker</a><a href="/word-search-maker/">Word Search Maker</a><a href="/kana-practice-sheets/">Kana Practice</a><a href="/budget-planner/">Budget Planner</a></nav></header>
+<main>
+<h1>Free Monthly Budget Planner</h1>
+<p class="lead">A free monthly budget planner that adds everything up for you. Enter your income and planned vs. actual spending, then print a clean one-page summary. Works with any currency.</p>
+<section class="panel">
+<div class="row"><div><label for="mo">Month</label><input id="mo" value="January 2027"></div><div><label for="inc">Monthly income (after tax)</label><input id="inc" type="number" value="3000"></div></div>
+<button onclick="addRow()">Add category</button><button class="secondary" onclick="window.print()">Print</button>
+<p class="note">A general budgeting tool, not financial advice. Nothing you enter leaves your browser.</p>
+</section>
+<div id="sheet"></div>
+<style>.bt td,.bt th{padding:6px 8px!important;text-align:left!important} .bt input{border:0;width:100%;max-width:none;padding:3px;background:transparent} .bt td.num{text-align:right!important} .sum{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0} .sum div{background:#fff;border:1px solid #c5ced6;border-radius:10px;padding:10px 14px;min-width:150px} .sum b{display:block;font-size:20px} .ttl{font-size:22px;font-weight:700;margin:6px 0 10px} .neg{color:#b42318}</style>
+<script>
+const cats=[["Rent / mortgage",1000,1000],["Utilities",180,0],["Groceries",400,0],["Transport",150,0],["Phone & internet",80,0],["Insurance",100,0],["Eating out",120,0],["Personal & fun",150,0],["Savings",300,0],["Other",100,0]];
+function addRow(){cats.push(["New category",0,0]);render();}
+function render(){const inc=+document.getElementById('inc').value||0;let pl=0,ac=0;
+let t='<div class="ttl">Budget: '+document.getElementById('mo').value.replace(/</g,'&lt;')+'</div><table class="grid bt"><tr><th>Category</th><th>Planned</th><th>Actual</th><th>Difference</th></tr>';
+cats.forEach((c,i)=>{pl+=+c[1]||0;ac+=+c[2]||0;const df=(+c[1]||0)-(+c[2]||0);
+t+='<tr><td><input value="'+String(c[0]).replace(/"/g,'&quot;')+'" onchange="cats['+i+'][0]=this.value"></td><td><input type="number" value="'+c[1]+'" onchange="cats['+i+'][1]=this.value;render()"></td><td><input type="number" value="'+c[2]+'" onchange="cats['+i+'][2]=this.value;render()"></td><td class="num'+(df<0?' neg':'')+'">'+df.toFixed(2)+'</td></tr>';});
+t+='</table><div class="sum"><div>Income<b>'+inc.toFixed(2)+'</b></div><div>Planned spending<b>'+pl.toFixed(2)+'</b></div><div>Actual spending<b>'+ac.toFixed(2)+'</b></div><div>Left after actual<b class="'+(inc-ac<0?'neg':'')+'">'+(inc-ac).toFixed(2)+'</b></div></div><p class="note">Made free at tm012055-source.github.io</p>';
+document.getElementById('sheet').innerHTML=t;}
+document.getElementById('inc').onchange=render;document.getElementById('mo').onchange=render;render();
+</script>
+<section class="promo"><h3>Plan the whole year: printable and spreadsheet budget kits</h3><ul><li><a href="https://tmwave8.gumroad.com/l/ofcigj" rel="noopener">Printable Monthly Budget Planner 2027 (20 pages)</a></li><li><a href="https://tmwave8.gumroad.com/l/brlul" rel="noopener">The Budget Reset Kit: Monthly Budget Spreadsheet (Excel & Google Sheets)</a></li><li><a href="https://tmwave8.gumroad.com/l/hgrre" rel="noopener">The No-Spend Month: 30-day challenge guide</a></li></ul><p class="note">Instant PDF downloads from our shop. <a href="https://tmwave8.gumroad.com" rel="noopener">See all products</a>.</p></section>
+</main>
+<footer>Free tools by AOI Lab. Everything runs in your browser; nothing you type is sent anywhere. <a href="/privacy/">Privacy</a> · <a href="https://tmwave8.gumroad.com" rel="noopener">Shop printables</a></footer>
+</body></html>
