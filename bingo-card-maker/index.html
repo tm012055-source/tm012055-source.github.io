@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Bingo Card Maker: Printable Custom Bingo Cards</title>
+<meta name="description" content="Make free printable bingo cards with your own words. Every card is shuffled, with a FREE center square and a caller list. No signup.">
+<meta name="google-site-verification" content="sPn4gI8gNfVpIMy3YogNopbX0A_K71mzwn_U88rInI8">
+<link rel="canonical" href="https://tm012055-source.github.io/bingo-card-maker/">
+<meta property="og:title" content="Free Bingo Card Maker: Printable Custom Bingo Cards"><meta property="og:description" content="Make free printable bingo cards with your own words. Every card is shuffled, with a FREE center square and a caller list. No signup.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tm012055-source.github.io/bingo-card-maker/">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header class="site"><a href="/">AOI Lab Free Printables</a>
+<nav><a href="/habit-tracker/">Habit Tracker</a><a href="/word-search-maker/">Word Search Maker</a><a href="/kana-practice-sheets/">Kana Practice</a><a href="/budget-planner/">Budget Planner</a></nav></header>
+<main>
+<h1>Free Bingo Card Maker</h1>
+<p class="lead">Make free printable bingo cards with your own words. Every card is shuffled differently, so you can print a whole set for a classroom, baby shower, holiday party or game night.</p>
+<section class="panel">
+<label for="t">Card title</label><input id="t" value="PARTY BINGO">
+<label for="w">Words or phrases (one per line, at least 24)</label>
+<textarea id="w" style="min-height:200px">Pizza
+Balloons
+Cake
+Music
+Dancing
+Presents
+Candles
+Confetti
+Games
+Friends
+Snacks
+Laughing
+Photos
+Hats
+Cupcakes
+Streamers
+Juice
+Popcorn
+Stickers
+Cards
+Sparklers
+Cookies
+Ice cream
+Lemonade
+Bubbles
+Karaoke</textarea>
+<div class="row"><div><label for="n">Number of cards</label><input id="n" type="number" value="4" min="1" max="40"></div>
+<div><label for="f">Center square</label><select id="f"><option value="1" selected>FREE space</option><option value="0">Use a word</option></select></div></div>
+<button onclick="make()">Create cards</button><button class="secondary" onclick="window.print()">Print</button>
+<p id="msg" class="note">Each card prints on its own page. Print the word list too, so the caller can cut it into slips.</p>
+</section>
+<div id="sheet"></div>
+<style>.bc{page-break-after:always;margin-bottom:28px} .bc table{table-layout:fixed} .bc td{height:92px;font-size:15px;font-weight:600;padding:4px!important;word-break:break-word} .bc th{font-size:34px;padding:6px 0!important;background:#2f3640;color:#fff} .bc td.free{background:#ffe9a8;font-size:20px} .ttl{font-size:26px;font-weight:700;text-align:center;margin:6px 0 10px} .calls{columns:3;font-size:14px}</style>
+<script>
+function sh(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function make(){const W=[...new Set(document.getElementById('w').value.split('\n').map(s=>s.trim()).filter(Boolean))];
+const free=document.getElementById('f').value==='1',need=free?24:25,n=Math.max(1,Math.min(40,+document.getElementById('n').value||1));
+const msg=document.getElementById('msg');if(W.length<need){msg.textContent='Please enter at least '+need+' different words ('+W.length+' so far).';return;}
+msg.textContent='Each card prints on its own page. Print the word list too, so the caller can cut it into slips.';
+const T=esc(document.getElementById('t').value);let h='';
+for(let c=0;c<n;c++){const p=sh(W).slice(0,need);if(free)p.splice(12,0,null);
+h+='<div class="bc"><div class="ttl">'+T+'</div><table class="grid"><tr>'+'BINGO'.split('').map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+for(let r=0;r<5;r++){h+='<tr>';for(let k=0;k<5;k++){const v=p[r*5+k];h+=v===null?'<td class="free">FREE</td>':'<td>'+esc(v)+'</td>';}h+='</tr>';}
+h+='</table><p class="note" style="text-align:center">Card '+(c+1)+' · Made free at tm012055-source.github.io</p></div>';}
+h+='<div><div class="ttl">Caller list</div><div class="calls">'+W.map(esc).join('<br>')+'</div></div>';
+document.getElementById('sheet').innerHTML=h;}
+make();
+</script>
+<section class="promo"><h3>More printable games and puzzles</h3><ul><li><a href="https://tmwave8.gumroad.com/l/dubpol" rel="noopener">Large Print Word Search: 30 Themed Puzzles with Answer Keys</a></li><li><a href="https://tmwave8.gumroad.com/l/dqnzf" rel="noopener">Food Word Search Puzzles: 30 Large Print Puzzles</a></li><li><a href="https://tmwave8.gumroad.com/l/djnct" rel="noopener">Mandala Sampler: 6 FREE Printable Coloring Pages</a></li></ul><p class="note">Instant PDF downloads from our shop. <a href="https://tmwave8.gumroad.com" rel="noopener">See all products</a>.</p></section>
+</main>
+<footer>Free tools by AOI Lab. Everything runs in your browser; nothing you type is sent anywhere. <a href="/privacy/">Privacy</a> · <a href="https://tmwave8.gumroad.com" rel="noopener">Shop printables</a></footer>
+</body></html>

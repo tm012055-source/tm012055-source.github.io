@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Printable Chore Chart Maker for Kids and Families</title>
+<meta name="description" content="Make a free printable weekly chore chart. Add names and chores, add a reward line, and print one chart per child. No signup.">
+<meta name="google-site-verification" content="sPn4gI8gNfVpIMy3YogNopbX0A_K71mzwn_U88rInI8">
+<link rel="canonical" href="https://tm012055-source.github.io/chore-chart/">
+<meta property="og:title" content="Free Printable Chore Chart Maker for Kids and Families"><meta property="og:description" content="Make a free printable weekly chore chart. Add names and chores, add a reward line, and print one chart per child. No signup.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tm012055-source.github.io/chore-chart/">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header class="site"><a href="/">AOI Lab Free Printables</a>
+<nav><a href="/habit-tracker/">Habit Tracker</a><a href="/word-search-maker/">Word Search Maker</a><a href="/kana-practice-sheets/">Kana Practice</a><a href="/budget-planner/">Budget Planner</a></nav></header>
+<main>
+<h1>Free Printable Chore Chart Maker</h1>
+<p class="lead">Make a free printable chore chart for kids or the whole family. Add names and chores, choose a sticker or check box style, and print a weekly chart for the fridge.</p>
+<section class="panel">
+<label for="t">Chart title</label><input id="t" value="Our Weekly Chore Chart">
+<div class="row"><div><label for="p">Names (one per line, up to 6)</label><textarea id="p">Mia
+Leo</textarea></div>
+<div><label for="c">Chores (one per line, up to 12)</label><textarea id="c">Make bed
+Brush teeth
+Tidy toys
+Feed the pet
+Set the table
+Put clothes in hamper
+Read for 15 minutes</textarea></div></div>
+<label for="r">Reward line (optional)</label><input id="r" value="Fill every box this week = pick the Friday movie!">
+<button onclick="make()">Create chart</button><button class="secondary" onclick="window.print()">Print</button>
+<p class="note">Tip: one chart per child works best. Keep chores small and specific so they can be finished in a few minutes.</p>
+</section>
+<div id="sheet"></div>
+<style>@media print{@page{size:landscape;margin:10mm}} .cc{page-break-after:always;margin-bottom:28px} .cc td{height:40px} .cc td.n{text-align:left;padding:0 8px!important;font-size:15px;width:230px} .cc th{font-size:14px;padding:6px 0!important} .ttl{font-size:26px;font-weight:700;margin:6px 0 10px} .rw{font-size:16px;margin-top:10px;font-weight:600}</style>
+<script>
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function make(){const L=id=>document.getElementById(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
+let P=L('p').slice(0,6);if(!P.length)P=[''];const C=L('c').slice(0,12),D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const T=esc(document.getElementById('t').value),R=esc(document.getElementById('r').value);let h='';
+for(const p of P){h+='<div class="cc"><div class="ttl">'+T+(p?' : '+esc(p):'')+'</div><table class="grid"><tr><th>Chore</th>'+D.map(d=>'<th>'+d+'</th>').join('')+'</tr>';
+const rows=C.length?C:Array(6).fill('');rows.forEach(c=>{h+='<tr><td class="n">'+esc(c)+'</td>'+'<td></td>'.repeat(7)+'</tr>';});
+h+='</table>'+(R?'<div class="rw">&#9733; '+R+'</div>':'')+'<p class="note">Made free at tm012055-source.github.io</p></div>';}
+document.getElementById('sheet').innerHTML=h;}
+make();
+</script>
+<section class="promo"><h3>Printables for busy families</h3><ul><li><a href="https://tmwave8.gumroad.com/l/sjpui" rel="noopener">Printable 2027 Habit Tracker & Goal Planner (23 pages)</a></li><li><a href="https://tmwave8.gumroad.com/l/djnct" rel="noopener">Mandala Sampler: 6 FREE Printable Coloring Pages</a></li></ul><p class="note">Instant PDF downloads from our shop. <a href="https://tmwave8.gumroad.com" rel="noopener">See all products</a>.</p></section>
+</main>
+<footer>Free tools by AOI Lab. Everything runs in your browser; nothing you type is sent anywhere. <a href="/privacy/">Privacy</a> · <a href="https://tmwave8.gumroad.com" rel="noopener">Shop printables</a></footer>
+</body></html>
