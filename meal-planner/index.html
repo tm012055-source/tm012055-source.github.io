@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Weekly Meal Planner with Grocery List (Printable)</title>
+<meta name="description" content="Plan a week of breakfasts, lunches and dinners and get a printable grocery list grouped by store section. Free, no signup.">
+<meta name="google-site-verification" content="sPn4gI8gNfVpIMy3YogNopbX0A_K71mzwn_U88rInI8">
+<link rel="canonical" href="https://tm012055-source.github.io/meal-planner/">
+<meta property="og:title" content="Free Weekly Meal Planner with Grocery List (Printable)"><meta property="og:description" content="Plan a week of breakfasts, lunches and dinners and get a printable grocery list grouped by store section. Free, no signup.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tm012055-source.github.io/meal-planner/">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header class="site"><a href="/">AOI Lab Free Printables</a>
+<nav><a href="/habit-tracker/">Habit Tracker</a><a href="/word-search-maker/">Word Search Maker</a><a href="/kana-practice-sheets/">Kana Practice</a><a href="/budget-planner/">Budget Planner</a></nav></header>
+<main>
+<h1>Free Weekly Meal Planner + Grocery List</h1>
+<p class="lead">Plan a week of meals and get a printable grocery list in one go. Type your meals and the ingredients you need, and the list is grouped by store section for you.</p>
+<section class="panel">
+<div class="row"><div><label for="wk">Week of</label><input id="wk" placeholder="e.g. January 4"></div>
+<div><label for="st">Week starts on</label><select id="st"><option>Monday</option><option>Sunday</option></select></div></div>
+<label for="ml">Meals for the week: one per line as "Day: Breakfast / Lunch / Dinner" (leave any part blank)</label>
+<textarea id="ml" style="min-height:170px">Mon: Oatmeal / Leftover soup / Chicken stir-fry
+Tue: Yogurt + fruit / Sandwiches / Pasta with tomato sauce
+Wed: Oatmeal / Pasta leftovers / Tacos
+Thu: Eggs on toast / Taco bowls / Vegetable curry
+Fri: Yogurt + fruit / Curry leftovers / Homemade pizza
+Sat: Pancakes / Eat out / Grilled salmon + rice
+Sun: Eggs on toast / Picnic / Slow-cooker chili</textarea>
+<label for="gr">Grocery items: one per line (add "x2" or a note if you like)</label>
+<textarea id="gr" style="min-height:170px">chicken breast
+salmon fillets
+eggs
+milk
+yogurt
+cheese
+bread
+tortillas
+pasta
+rice
+oats
+canned tomatoes
+kidney beans
+onions
+garlic
+bell peppers
+spinach
+bananas
+apples
+curry paste</textarea>
+<button onclick="make()">Create planner</button><button class="secondary" onclick="window.print()">Print</button>
+<p class="note">Items are sorted into sections automatically. Anything the tool does not recognise goes under "Other".</p>
+</section>
+<div id="sheet"></div>
+<style>.mp td,.mp th{padding:6px 8px!important;text-align:left!important;font-size:14px} .mp td.d{font-weight:700;width:60px} .ttl{font-size:24px;font-weight:700;margin:6px 0 10px} .gl{columns:3;column-gap:24px;margin-top:16px} .gl h4{margin:10px 0 4px;font-size:14px;break-after:avoid} .gl div{font-size:14px;margin:2px 0} @media print{.gl{columns:3}}</style>
+<script>
+const SEC=[["Produce",/apple|banana|berr|grape|lemon|lime|orange|fruit|onion|garlic|pepper|spinach|lettuce|salad|(?<!canned |tinned )tomato|potato|carrot|broccoli|cucumber|mushroom|zucchini|avocado|herb|ginger|kale|celery|cabbage|corn(?!flakes)/i],
+["Meat & fish",/chicken|beef|pork|turkey|bacon|sausage|ham|salmon|(?<!canned |tinned )tuna|fish|shrimp|mince|steak/i],
+["Dairy & eggs",/milk|yogurt|yoghurt|cheese|butter|cream|egg/i],
+["Bakery",/bread|tortilla|bagel|bun|roll|pita|croissant/i],
+["Pantry",/pasta|rice|oat|flour|sugar|oil|vinegar|can|bean|lentil|chickpea|sauce|paste|stock|broth|spice|salt|cereal|noodle|honey|jam|peanut|nut|coffee|tea/i],
+["Frozen",/frozen|ice cream|peas/i]];
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function make(){const L=id=>document.getElementById(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
+const days=document.getElementById('st').value==='Sunday'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const M={};L('ml').forEach(l=>{const i=l.indexOf(':');if(i>0){M[l.slice(0,i).trim().slice(0,3).toLowerCase()]=l.slice(i+1).split('/').map(s=>s.trim());}});
+const wk=esc(document.getElementById('wk').value);let h='<div class="ttl">Weekly Meal Plan'+(wk?' : '+wk:'')+'</div><table class="grid mp"><tr><th></th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr>';
+days.forEach(d=>{const m=M[d.toLowerCase()]||[];h+='<tr><td class="d">'+d+'</td>'+[0,1,2].map(i=>'<td>'+esc(m[i]||'')+'</td>').join('')+'</tr>';});
+h+='</table><div class="ttl" style="margin-top:20px">Grocery List</div><div class="gl">';
+const G={};L('gr').forEach(it=>{const s=(SEC.find(([n,r])=>r.test(it))||['Other'])[0];(G[s]=G[s]||[]).push(it);});
+[...SEC.map(s=>s[0]),'Other'].forEach(s=>{if(G[s]){h+='<h4>'+s+'</h4>'+G[s].map(i=>'<div>&#9744; '+esc(i)+'</div>').join('');}});
+h+='</div><p class="note" style="margin-top:14px">Made free at tm012055-source.github.io</p>';document.getElementById('sheet').innerHTML=h;}
+make();
+</script>
+<section class="promo"><h3>Eat well and spend less: printable guides</h3><ul><li><a href="https://tmwave8.gumroad.com/l/ofkohw" rel="noopener">Cooking for One: 50 Practical Tips for Shopping, Cooking and Eating Well</a></li><li><a href="https://tmwave8.gumroad.com/l/ktnptc" rel="noopener">Leftover Makeovers: 50 Easy Ways to Turn Yesterday's Food into Dinner</a></li><li><a href="https://tmwave8.gumroad.com/l/ofcigj" rel="noopener">Printable Monthly Budget Planner 2027 (20 pages)</a></li></ul><p class="note">Instant PDF downloads from our shop. <a href="https://tmwave8.gumroad.com" rel="noopener">See all products</a>.</p></section>
+</main>
+<footer>Free tools by AOI Lab. Everything runs in your browser; nothing you type is sent anywhere. <a href="/privacy/">Privacy</a> · <a href="https://tmwave8.gumroad.com" rel="noopener">Shop printables</a></footer>
+</body></html>
